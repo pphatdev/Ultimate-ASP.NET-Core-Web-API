@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Entities.Models;
 
-internal class Employee
+public class Employee
 {
     [Column("EmployeeId")]
     public Guid Id { get; set; }
