@@ -2,7 +2,6 @@
 using Microsoft.EntityFrameworkCore.Design;
 using Microsoft.EntityFrameworkCore;
 using Repository;
-using System.Runtime.CompilerServices;
 
 namespace CompanyEmployee.ContextFactory;
 
@@ -16,7 +15,8 @@ public class RepositoryContextFactory : IDesignTimeDbContextFactory<RepositoryCo
              .Build();
 
         var builder = new DbContextOptionsBuilder<RepositoryContext>()
-            .UseSqlServer(configuration.GetConnectionString("sqlConnection"));
+            .UseSqlServer(configuration.GetConnectionString("sqlConnection"),
+            b => b.MigrationsAssembly("CompanyEmployee"));
         return new RepositoryContext(builder.Options);
     }
 
